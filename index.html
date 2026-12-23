@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS2 Study & Timetable Hub</title>
+<link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0284c7" />
+
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+        <header>
+      <span class="set-badge">SET OF 2K28</span>
+      <h1>SS2 Study & Timetable Hub</h1>
+      <p>Stay on top of classes, assignments & focus blocks</p>
+    </header>
+
+
+    <!-- 1. VISUAL PROGRESS BAR -->
+    <section class="card">
+      <div class="progress-header">
+        <h2>Assignment Progress</h2>
+        <span id="progress-text">0% (0/0)</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- 2. FOCUS TIMER -->
+       
+    <section class="card timer-card">
+      <h2>Focus Timer</h2>
+      <p id="focus-label" class="focus-label">Ready to focus</p>
+
+      <div class="timer-setup">
+        <input type="text" id="focus-topic" placeholder="What are you focusing on? (e.g. Math)" />
+        <input type="number" id="custom-minutes" min="1" max="180" value="25" title="Minutes" />
+        <button onclick="setCustomTime()" class="btn">Set Mins</button>
+      </div>
+
+      <div class="preset-row">
+        <button onclick="quickPreset(15)" class="preset-btn">15m</button>
+        <button onclick="quickPreset(25)" class="preset-btn">25m</button>
+        <button onclick="quickPreset(45)" class="preset-btn">45m</button>
+        <button onclick="quickPreset(60)" class="preset-btn">60m</button>
+      </div>
+
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div class="btn-row">
+        <button onclick="startTimer()" class="btn primary">Start</button>
+        <button onclick="pauseTimer()" class="btn">Pause</button>
+        <button onclick="resetTimer()" class="btn">Reset</button>
+      </div>
+    </section>
+
+
+    <!-- 3. SS2 SCHOOL TIMETABLE -->
+    <section class="card">
+          <!-- 3. SS2 SCHOOL TIMETABLE -->
+    <section class="card">
+      <div class="timetable-header">
+        <h2>SS2 Class Timetable</h2>
+        <div class="dept-tabs">
+          <button id="btn-Science" onclick="setDepartment('Science')" class="active">Science</button>
+          <button id="btn-Art" onclick="setDepartment('Art')">Art</button>
+        </div>
+      </div>
+
+      <div class="day-tabs" id="day-tabs">
+
+      <div class="day-tabs" id="day-tabs">
+        <button onclick="showDay('Monday')">Mon</button>
+        <button onclick="showDay('Tuesday')">Tue</button>
+        <button onclick="showDay('Wednesday')">Wed</button>
+        <button onclick="showDay('Thursday')">Thu</button>
+        <button onclick="showDay('Friday')">Fri</button>
+      </div>
+      <ul id="timetable-list" class="list"></ul>
+    </section>
+
+    <!-- 4. ASSIGNMENT & DEADLINE TRACKER -->
+    <section class="card">
+      <h2>Assignments & Deadlines</h2>
+      <form id="task-form" class="task-form">
+        <select id="subject-input" required>
+          <option value="Mathematics">Mathematics</option>
+          <option value="English">English</option>
+          <option value="Physics">Physics</option>
+          <option value="Computer Studies">Computer Studies</option>
+          <option value="Entrepreneurship">Entrepreneurship</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="text" id="task-input" placeholder="e.g. Workbook Pages 24-34" required />
+        <input type="date" id="date-input" required />
+        <button type="submit" class="btn primary">Add Task</button>
+      </form>
+      <ul id="task-list" class="list"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+
+<footer>
+  <p>Created by ApexSyntax</p>
+</footer>
+
+
+</body>
+</html>
