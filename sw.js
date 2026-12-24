@@ -1,4 +1,4 @@
-const CACHE_NAME = "ss2-hub-v1";
+const CACHE_NAME = "ss2-hub-v2";
 const ASSETS = ["./", "./index.html", "./style.css", "./script.js", "./favicon.png", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
